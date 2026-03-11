@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интерактивное поздравление к 8 марта</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #fbc2eb 0%, #a6c1ee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 2rem 3rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #6b3e5e;
+            text-shadow: 2px 2px 0 #f8e0e8;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-field, .select-field {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 250, 240, 0.9);
+            font-size: 1rem;
+            color: #4a2e3b;
+            outline: 2px solid #e6a0c7;
+            transition: 0.3s;
+        }
+
+        .input-field:focus, .select-field:focus {
+            outline: 3px solid #c46b9e;
+            background: #fff5fb;
+        }
+
+        .btn {
+            background: #ff8dc7;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.3rem;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 20px 0 10px;
+            box-shadow: 0 8px 0 #b35f8a;
+            transition: 0.1s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #b35f8a;
+        }
+
+        .output {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            color: #4d2e3e;
+            border: 2px dashed #e6a0c7;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+        }
+
+        /* Контейнер для летающих цветов */
+        .floating-flowers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* чтобы не мешать кликам */
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Стиль отдельного цветка */
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            user-select: none;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(15px, -20px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-10px, 15px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(20px, 10px) rotate(8deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-flowers"></div> <!-- Контейнер для летающих цветов -->
+
+    <div class="content">
+        <h1>🌷 Создай поздравление 🌷</h1>
+
+        <input type="text" id="name" placeholder="Имя" class="input-field">
+
+        <select id="role" class="select-field">
+            <option value="мама">Мама</option>
+            <option value="сестра">Сестра</option>
+        </select>
+
+        <button onclick="generate()" class="btn">Создать</button>
+
+        <div id="output" class="output"></div>
+    </div>
+
+    <script>
+        // Функция создания летающих цветов на фоне
+        function createFloatingFlowers(count = 30) {
+            const container = document.querySelector('.floating-flowers');
+            const flowers = ['🌸', '🌼', '🌷', '🌹', '🌺', '🌻', '🌞', '💐', '🌿']; // возможные символы
+
+            for (let i = 0; i < count; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+
+                // Случайный символ
+                const randomFlower = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.textContent = randomFlower;
+
+                // Случайные начальные координаты
+                const left = Math.random() * 100; // в %
+                const top = Math.random() * 100;
+
+                // Случайный размер
+                const size = 1 + Math.random() * 2; // от 1rem до 3rem
+                flower.style.left = left + '%';
+                flower.style.top = top + '%';
+                flower.style.fontSize = size + 'rem';
+
+                // Случайная длительность и задержка анимации (разная, чтобы цветы двигались не синхронно)
+                const duration = 5 + Math.random() * 10; // от 5 до 15 секунд
+                const delay = Math.random() * 5; // от 0 до 5 секунд
+                flower.style.animationDuration = duration + 's';
+                flower.style.animationDelay = delay + 's';
+
+                container.appendChild(flower);
+            }
+        }
+
+        // Функция генерации поздравления
+        function generate() {
+            const nameInput = document.getElementById('name');
+            const roleSelect = document.getElementById('role');
+            const outputDiv = document.getElementById('output');
+
+            let name = nameInput.value.trim();
+            const role = roleSelect.value;
+
+            // Если имя не введено, используем общее обращение
+            if (name === '') {
+                name = 'дорогая';
+            }
+
+            // Варианты поздравлений (для разнообразия можно выбрать случайный)
+            const messagesForMom = [
+                `🌷 С 8 Марта, моя любимая мамочка ${name}! 🌷 Спасибо тебе за тепло и заботу. Желаю здоровья, счастья и весеннего настроения!`,
+                `🌸 Дорогая мама ${name}! Поздравляю с Международным женским днём! Пусть каждый день дарит улыбки и приятные сюрпризы. 🌸`,
+                `💐 Мамочка ${name}, ты самая лучшая! В этот чудесный весенний день желаю тебе оставаться такой же красивой и лучезарной! 💐`
+            ];
+
+            const messagesForSister = [
+                `🌼 С праздником, сестрёнка ${name}! Желаю тебе быть всегда такой же яркой и счастливой. Пусть сбудутся все мечты! 🌼`,
+                `🌺 Любимая сестра ${name}! Поздравляю с 8 Марта! Пусть весна подарит вдохновение и много радостных моментов. 🌺`,
+                `🌷 Сестричка ${name}, с 8 Марта! Оставайся такой же удивительной и неповторимой. Пусть удача всегда будет рядом! 🌷`
+            ];
+
+            let finalMessage;
+
+            if (role === 'мама') {
+                finalMessage = messagesForMom[Math.floor(Math.random() * messagesForMom.length)];
+            } else {
+                finalMessage = messagesForSister[Math.floor(Math.random() * messagesForSister.length)];
+            }
+
+            outputDiv.innerHTML = finalMessage;
+        }
+
+        // Создаём летающие цветы при загрузке страницы
+        window.onload = function() {
+            createFloatingFlowers(35); // можно изменить количество
+        };
+    </script>
+</body>
+</html>
